@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NASA Meteoroids Crossword Game</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+<canvas id="space-bg"></canvas>
+<header>
+  <h1>NASA Meteoroids Crossword Puzzle</h1>
+  <p>Learn about space with this interactive crossword game!</p>
+</header>
+
+<div id="container">
+  <table id="crossword">
+    {% for row in grid %}
+    <tr>
+      {% for cell in row %}
+      <td class="{{ '' if cell == '' else 'filled' }}">{{ cell if cell != '' else '' }}</td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </table>
+
+  <div id="clues">
+    <h2>Clues</h2>
+    <ul>
+      {% for entry in crossword %}
+      <li><b>{{ loop.index }}. {{ entry.clue }}</b> ({{ entry.dir }})</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div id="input-area">
+    <input type="text" id="guess-input" placeholder="Enter your guess here" />
+    <button onclick="checkGuess()">Submit</button>
+    <div id="result-message"></div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='space.js') }}"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

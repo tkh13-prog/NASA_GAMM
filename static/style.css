@@ -1,0 +1,129 @@
+body {
+  margin: 0; padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(ellipse at center, #0b0c10 0%, #1f2833 100%);
+  color: #D8F6FF; /* foam */
+  text-align: center;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#space-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: -1;
+  background: transparent;
+}
+
+header {
+  background: #013A63; /* deep-sea */
+  padding: 1rem 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  border-bottom: 1px solid #9BD7FF; /* glow */
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  text-shadow: 0 0 10px #9BD7FF; /* glow */
+  color: #D8F6FF;
+}
+
+#container {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+#crossword {
+  border-collapse: collapse;
+  border: 2px solid #013A63; /* deep-sea */
+  background: rgba(11, 12, 16, 0.85);
+  box-shadow: 0 0 30px #046A8A; /* ocean */
+}
+
+#crossword td {
+  width: 32px; height: 32px;
+  border: 1px solid #013A63; /* deep-sea */
+  color: #0b0c10;
+  background-color: #9BD7FF; /* glow */
+  font-weight: bold;
+  font-size: 22px;
+  vertical-align: middle;
+  text-align: center;
+  transition: background 0.3s;
+}
+
+#crossword td.filled {
+  color: #0b0c10;
+  background-color: #9BD7FF; /* glow */
+  box-shadow: 0 0 9px #046A8A; /* ocean */
+}
+
+#clues {
+  max-width: 320px;
+  text-align: left;
+  background: rgba(1, 58, 99, 0.35); /* deep-sea translucent */
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 0 16px #046A8A;
+  height: fit-content;
+  color: #D8F6FF;
+}
+
+#clues h2 {
+  margin-top: 0;
+  text-align: center;
+  color: #9BD7FF; /* glow */
+  letter-spacing: 0.08em;
+}
+
+#clues ul {
+  list-style-type: decimal;
+  padding-left: 20px;
+}
+
+#input-area {
+  margin-top: 15px;
+}
+
+#guess-input {
+  padding: 8px;
+  font-size: 1.2rem;
+  width: 200px;
+  border: none;
+  border-radius: 5px;
+  margin-right: 10px;
+  box-shadow: 0 0 8px #046A8A inset; /* ocean */
+  background-color: #0b0c10;
+  color: #D8F6FF;
+}
+
+button {
+  background-color: #046A8A; /* ocean */
+  border: none;
+  padding: 10px 15px;
+  color: #D8F6FF;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s, box-shadow 0.3s;
+  box-shadow: 0 0 6px #013A63;
+}
+
+button:hover {
+  background-color: #013A63; /* deep-sea */
+  box-shadow: 0 0 10px #9BD7FF; /* glow */
+}
+
+#result-message {
+  margin-top: 10px;
+  font-weight: bold;
+  height: 24px;
+  color: #9BD7FF; /* glow */
+  text-shadow: 0 0 8px #046A8A;
+}
